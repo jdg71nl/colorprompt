@@ -89,6 +89,7 @@ alias curl-save="curl -fsLO"
 # "I solved this problem by adding an alias for htop in ~/.bashrc: alias htop='TERM=xterm-color htop' "
 alias htop='TERM=xterm-color htop'
 alias cp_parents='cp --parents'
+alias cdgit='. ~/colorprompt/bin/cd-git-top-level.sh'
 #
 # - - -: Function
 psg () { echo "# (bash-func) ps aux | egrep \"^USER|$1\" "; ps aux | egrep "^USER|$1"; }
