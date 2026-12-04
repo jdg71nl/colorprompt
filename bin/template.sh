@@ -52,17 +52,33 @@ SCRIPT_PATH=$(dirname $SCRIPT)
 BASENAME=$(basename $0)
 SCRIPT=$(realpath $0)
 SCRIPT_PATH=$(dirname $SCRIPT)
+# cd $SCRIPT_PATH
 
 # DATE_TAG=$(date +d%y%m%dt%H%M%S)
 # echo "# > DATE_TAG=\$(date +d%y%m%dt%H%M%S)"
 
 # - - - - - - = = = - - - - - - . - - - - - - = = = - - - - - - . - - - - - - = = = - - - - - - . - - - - - - = = = - - - - - - . 
+# d261204 OLD:
+# DIR_NAME=$(  echo "$FILE" | /usr/bin/perl -pe "s/^(.*)\/([^\/]+)$/\1/g" )
+# [ "$DIR_NAME" == "$FILE" ] && DIR_NAME="."
+# FILE_NAME=$( echo "$FILE" | /usr/bin/perl -pe "s/^(.*)\/([^\/]+)$/\2/g" )
+# BASE_NAME=$( echo "$FILE_NAME" | /usr/bin/perl -pe "s/^(.*)\.([^\.]+)$/\1/g" )
+# EXTENSION=$( echo "$FILE_NAME" | /usr/bin/perl -pe "s/^(.*)\.([^\.]+)$/\2/g" )
 #
-DIR_NAME=$(  echo "$FILE" | /usr/bin/perl -pe "s/^(.*)\/([^\/]+)$/\1/g" )
-[ "$DIR_NAME" == "$FILE" ] && DIR_NAME="."
-FILE_NAME=$( echo "$FILE" | /usr/bin/perl -pe "s/^(.*)\/([^\/]+)$/\2/g" )
-BASE_NAME=$( echo "$FILE_NAME" | /usr/bin/perl -pe "s/^(.*)\.([^\.]+)$/\1/g" )
-EXTENSION=$( echo "$FILE_NAME" | /usr/bin/perl -pe "s/^(.*)\.([^\.]+)$/\2/g" )
+# d261204 NEW:
+# absolute, symlink-resolved dir; CDPATH= so cd can't jump elsewhere or echo the path
+DIR_NAME=$( CDPATH= cd -- "$(dirname -- "$FILE")" && pwd -P ) || exit 1
+FILE_NAME=$( basename -- "$FILE" )
+# split on the LAST dot; needs >=1 char before it and >=1 non-dot char after it,
+# so '.', '..', '/', '.bashrc', 'file-no-ext' and 'file.' all get an empty EXTENSION
+EXT_RE='^(.+)\.([^.]+)$'
+if [[ "$FILE_NAME" =~ $EXT_RE ]]; then
+  BASE_NAME="${BASH_REMATCH[1]}"
+  EXTENSION="${BASH_REMATCH[2]}"
+else
+  BASE_NAME="$FILE_NAME"
+  EXTENSION=""
+fi
 
 # - - - - - - = = = - - - - - - . - - - - - - = = = - - - - - - . - - - - - - = = = - - - - - - . - - - - - - = = = - - - - - - . 
 # Note: on redir stdout/stderr:

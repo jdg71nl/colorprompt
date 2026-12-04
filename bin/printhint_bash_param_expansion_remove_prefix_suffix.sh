@@ -12,7 +12,7 @@ cat <<EOF
 
 FULL="filename.ext"
 
-NAME="\${FULL%.*}"   # % = remove suffix, everuthing (*) after "."
+NAME="\${FULL%.*}"   # % = remove suffix, everything (*) after "."
 EXT_="\${FULL#*.}"   # # = remove prefix, everything (*) before "."
 
 echo "# FULL='\$FULL'  NAME='\$NAME'  EXT_='\$EXT_' "
