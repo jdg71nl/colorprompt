@@ -22,7 +22,7 @@ echo "# > rsync -v -rtlz --delete --chmod=F644,D755 $USER@$HOST:$RDIR $LDIR "
 read -p "# Press any key to continue, and ctrl-C to abort ..."
 
 mkdir -pv "$LDIR"
-rsync -v -rtlz --delete --chmod=F644,D755 --exclude='.git/' $USER@$HOST:$RDIR $LDIR
+rsync -v -rtlz --delete --chmod=F644,D755 --exclude='.git/' --delete-excluded $USER@$HOST:$RDIR $LDIR
 
 # - - - - - - = = = - - - - - - .  - - - - - - = = = - - - - - - .  - - - - - - = = = - - - - - - .  - - - - - - = = = - - - - - - . 
 #-eof
