@@ -8,7 +8,7 @@
 # change your interactive shell's directory. Source it instead:
 #   . bin/cd-git-top-level.sh
 # or define an alias:
-#   alias cdgit='. ~/colorprompt/bin/cd-git-top-level.sh'
+#   alias cdgittop='. ~/colorprompt/bin/cd-git-top-level.sh'
 
 __cd_git_top_level() {
   local top
